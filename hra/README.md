@@ -45,7 +45,7 @@ Bude vložen ve škole - momentálně nemám přístup k obrázku uloženému na
 ## 4. Zdroje
 
 - Návody, kód:
-  BOOTSTRAP. Button. In: *Bootstrap v6.0*. Online. Dostupné z: https://getbootstrap.com/docs/6.0/components/button/. [cit. 2026-12-10].
-  BOOTSTRAP. Grid. In: *Bootstrap v6.0*. Online. Dostupné z: https://getbootstrap.com/docs/6.0/utilities/grid/. [cit. 2026-12-10].
+    > BOOTSTRAP. Button. In: *Bootstrap v6.0*. Online. Dostupné z: https://getbootstrap.com/docs/6.0/components/button/. [cit. 2026-12-10].
+    > BOOTSTRAP. Grid. In: *Bootstrap v6.0*. Online. Dostupné z: https://getbootstrap.com/docs/6.0/utilities/grid/. [cit. 2026-12-10].
 
 - AI nástroje: ---
