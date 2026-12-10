@@ -31,7 +31,7 @@ Uživatelské rozhraní bude minimalistické a intuitivní. Pro rozložení jedn
 
 ### Wireframe – mobil
 
-Bude vložen ve škole - nemám přístup k obrázku uloženém na školním počítači.
+Bude vložen ve škole - nemám přístup k obrázku uloženému na školním počítači.
 
 <!-- ![Wireframe mobil](wireframe-mobil.jpg) -->
 
@@ -40,9 +40,9 @@ Bude vložen ve škole - nemám přístup k obrázku uloženém na školním po�
 <!-- |---|---|---| -->
 <!-- | | | | -->
 
-Veškeré herní prvky budou vytvořeny pomocí HTML, CSS, Bootstrapu a JavaScriptu.
+Žádné - veškeré herní prvky budou vytvořeny pomocí HTML, CSS, Bootstrapu a JavaScriptu.
 
 ## 4. Zdroje
 
-- Návody, kód:
-- AI nástroje:
+- Návody, kód: ---
+- AI nástroje: ---
