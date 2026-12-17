@@ -6,152 +6,369 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Schulte Table Test</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
 
     <style>
-        .herni-tlacitko {
+        .game-button {
             width: 100%;
-            aspect-ratio: 1 / 1;
+            aspect-ratio: 1;
             border: 2px solid gray;
             border-radius: 10px;
             background-color: transparent;
+            color: white;
             font-size: 32px;
         }
 
-        .restart-tlacitko {
+        .restart-button {
             width: 100%;
             height: 65px;
-            border: 2px solid gray;
-            border-radius: 10px;
             background-color: #ffcaca;
             color: black;
-            font-family: Arial, sans-serif;
-            font-size: 24px;
+            border: none;
+            border-radius: 10px;
             font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
         }
 
-
-        .stopwatch {
-            font-family: Arial, sans-serif;
-            font-size: 64px;
-            font-weight: bold;
-            text-align: center;
+        /*
+        https://www.w3schools.com/howto/howto_css_zoom_hover.asp
+        */
+        .restart-button:hover {
+            transform: scale(1.03);
         }
 
         .personal-best {
             width: 100%;
-            height: 50px;
-            border: 2px solid gray;
+            height: 65px;
+            background-color: transparent;
+            border: 2px solid #ffcaca;
             border-radius: 10px;
-            background-color: #ffcaca;
-            color: black;
-            font-family: Arial, sans-serif;
-            font-size: 24px;
+            font-weight: bold;
+            color: #ffcaca;
+            cursor: default;
+        }
+
+        .stopwatch {
+            font-size: 48px;
             font-weight: bold;
         }
 
-        .hover-zoom {
-            transition: transform 0.2s ease-in-out, font-size;
+        dialog {
+            position: fixed;
+            top: 15vh;
+            bottom: auto;
+            margin: 0 auto;
+            padding: 30px;
+            border: 1px solid gray;
+            border-radius: 10px;
+            text-align: center;
         }
 
-        .hover-zoom:hover {
-            transform: scale(1.02);
+        dialog::backdrop {
+            background-color: rgba(0, 0, 0, 0.6);
         }
 
+        .green {
+            background-color: green;
+        }
+
+        .red {
+            background-color: red;
+        }
     </style>
-
 </head>
 
 <body>
 
-    <main class="container py-5">
+    <div class="container mt-5 mb-4 pb-5">
 
-        <h1 class="text-center fw-bold mb-5">Schulte Table Test</h1>
+        <h1 class="text-center mb-4">Schulte Table Test</h1>
 
-        <div class="row g-10 align-items-center justify-content-center">
+        <div class="row align-items-center">
 
-            <div class="col-12 md:col-5">
+            <div class="col-12 md:col-6 mb-4" id="game">
 
-                <div id="hra" class="row g-2">
+                <div class="row g-2">
 
                     <div class="col-4">
-                        <button class="herni-tlacitko"></button>
+                        <button class="game-button" onclick="check(this)"></button>
+                    </div>
+                    <div class="col-4">
+                        <button class="game-button" onclick="check(this)"></button>
+                    </div>
+                    <div class="col-4">
+                        <button class="game-button" onclick="check(this)"></button>
                     </div>
 
                     <div class="col-4">
-                        <button class="herni-tlacitko"></button>
+                        <button class="game-button" onclick="check(this)"></button>
+                    </div>
+                    <div class="col-4">
+                        <button class="game-button" onclick="check(this)"></button>
+                    </div>
+                    <div class="col-4">
+                        <button class="game-button" onclick="check(this)"></button>
                     </div>
 
                     <div class="col-4">
-                        <button class="herni-tlacitko"></button>
+                        <button class="game-button" onclick="check(this)"></button>
                     </div>
-
                     <div class="col-4">
-                        <button class="herni-tlacitko"></button>
+                        <button class="game-button" onclick="check(this)"></button>
                     </div>
-
                     <div class="col-4">
-                        <button class="herni-tlacitko"></button>
-                    </div>
-
-                    <div class="col-4">
-                        <button class="herni-tlacitko"></button>
-                    </div>
-
-                    <div class="col-4">
-                        <button class="herni-tlacitko"></button>
-                    </div>
-
-                    <div class="col-4">
-                        <button class="herni-tlacitko"></button>
-                    </div>
-
-                    <div class="col-4">
-                        <button class="herni-tlacitko"></button>
+                        <button class="game-button" onclick="check(this)"></button>
                     </div>
 
                 </div>
-
             </div>
 
-            <div class="col-12 md:col-5">
+            <div class="col-12 md:col-6 text-center d-contents md:d-block">
 
-                <div id="stopwatch" class="stopwatch mb-4">
-                    00:00:00
+                <div id="stopwatch" class="stopwatch order-first w-100 text-center mb-3 md:mb-0">
+                    00:00.000
                 </div>
 
-                <button id="restart" class="restart-tlacitko hover-zoom">
-                    Restartovat
-                </button>
+                <div class="w-100 text-center">
 
+                    <button id="restart" class="restart-button mt-3" onclick="restartGame()">Nová hra</button>
+
+                    <h2 class="mt-4">Personal Best</h2>
+
+                    <div id="personal-best" class="personal-best d-flex align-items-center justify-content-center">
+                        --:--.---
+                    </div>
+
+                </div>
             </div>
-
         </div>
 
-        <div class="col-12 md:col-10 mx-auto mt-5">
+    </div>
 
-            <h2 class="fw-bold">Personal Best 👑</h2>
+    <footer class="fixed-bottom text-center fg-3 bg-body p-3">
+        Autor: Ondřej Roszkowski
+    </footer>
 
-            <button id="personal-best" class="personal-best">
-                00:00:00
-            </button>
-        </div>
 
-    </main>
+    <dialog id="popup">
+
+        <h2>Udělal jsi chybu!</h2>
+
+        <button class="restart-button mt-3" onclick="closePopup()">
+            Restartovat hru
+        </button>
+
+    </dialog>
+
+
+    <dialog id="completed-popup">
+
+        <h2 id="completed-title">Dokončeno!</h2>
+
+        <div id="final-time" class="stopwatch">00:00.000</div>
+
+        <button class="restart-button mt-3" onclick="closePopup()">
+            Zavřít
+        </button>
+
+    </dialog>
+
 
     <script>
-        //https://stackoverflow.com/a/47835033
+
+        let i = 1;
+        let completed = false;
+        let gameRunning = false;
+
+        let personalBest = null;
+
+        let startTime;
+        let time = 0;
+        let interval;
+
+
+        /*
+        https://stackoverflow.com/a/47835033
+        */
 
         function random() {
-            return Math.floor(Math.random() * 9) + 1;
+
+            let buttons = document.getElementsByClassName("game-button");
+            let arr = [];
+
+            for (let j = 0; j < 9; j++) {
+
+                let number = Math.floor(Math.random() * 9) + 1;
+
+                while (arr.includes(number)) {
+                    number = Math.floor(Math.random() * 9) + 1;
+                }
+
+                arr.push(number);
+
+                buttons[j].innerHTML = number;
+                buttons[j].classList.remove("green", "red");
+            }
         }
 
-        let tlacitka = document.getElementsByClassName("herni-tlacitko");
 
-        for (let i = 0; i < tlacitka.length; i++) {
-            tlacitka[i].innerHTML = random();
+        function check(button) {
+
+            if (gameRunning == true) {
+
+                let UserInput = Number(button.innerHTML);
+
+                if (UserInput == i) {
+
+                    lightsGreen(button);
+                    i++;
+
+                    if (i == 10) {
+                        completed = true;
+                        endGame();
+                    }
+
+                } else {
+
+                    lightsRed(button);
+                    endGame();
+
+                    document.getElementById("popup").showModal();
+                }
+            }
         }
+
+
+        function lightsGreen(button) {
+            button.classList.add("green");
+        }
+
+        function lightsRed(button) {
+            button.classList.add("red");
+        }
+
+
+        /*
+        https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now
+        https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval
+        https://developer.mozilla.org/en-US/docs/Web/API/Window/clearInterval
+        */
+
+        function stopwatch() {
+
+            time = Date.now() - startTime;
+
+            document.getElementById("stopwatch").innerHTML = formatTime(time);
+        }
+
+        function formatTime(time) {
+
+            let minutes = Math.floor(time / 60000);
+            let seconds = Math.floor(time / 1000) % 60;
+            let milliseconds = time % 1000;
+
+            return String(minutes).padStart(2, "0") + ":" +
+                String(seconds).padStart(2, "0") + "." +
+                String(milliseconds).padStart(3, "0");
+        }
+
+
+        function endGame() {
+
+            stopwatch();
+            clearInterval(interval);
+
+            gameRunning = false;
+
+            document.getElementById("restart").innerHTML = "Nová hra";
+
+            if (completed == true) {
+
+                if (personalBest == null || time < personalBest) {
+
+                    personalBest = time;
+
+                    document.getElementById("personal-best").innerHTML =
+                        formatTime(personalBest);
+
+                    document.getElementById("completed-title").innerHTML =
+                        "Stanovil jsi rekord! 👑";
+
+                } else {
+
+                    document.getElementById("completed-title").innerHTML =
+                        "Dokončeno!";
+                }
+
+                document.getElementById("final-time").innerHTML =
+                    formatTime(time);
+
+                document.getElementById("completed-popup").showModal();
+            }
+        }
+
+
+        function resetGame() {
+
+            clearInterval(interval);
+
+            i = 1;
+            completed = false;
+            gameRunning = false;
+            time = 0;
+
+            random();
+
+            document.getElementById("stopwatch").innerHTML = formatTime(time);
+
+            document.getElementById("restart").innerHTML = "Nová hra";
+        }
+
+
+        function restartGame() {
+
+            if (gameRunning == true) {
+
+                resetGame();
+
+            } else {
+
+                i = 1;
+                completed = false;
+                gameRunning = true;
+
+                random();
+
+                document.getElementById("restart").innerHTML = "Restartovat";
+
+                startTime = Date.now();
+
+                stopwatch();
+
+                interval = setInterval(stopwatch, 10);
+            }
+        }
+
+
+        function closePopup() {
+
+            if (completed == true) {
+
+                document.getElementById("completed-popup").close();
+
+            } else {
+
+                document.getElementById("popup").close();
+
+                resetGame();
+            }
+        }
+
+
+        random();
+
     </script>
 
 </body>
