@@ -31,9 +31,7 @@ Uživatelské rozhraní bude minimalistické a intuitivní. Pro rozložení jedn
 
 ### Wireframe – mobil
 
-Bude vložen ve škole - momentálně nemám přístup k obrázku uloženému na školním počítači.
-
-<!-- ![Wireframe mobil](wireframe-mobil.jpg) -->
+![Wireframe mobil](wireframe-mobil.jpg)
 
 ## 3. Assets
 <!-- | Soubor | Co to je | Zdroj | -->

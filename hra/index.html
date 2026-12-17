@@ -28,13 +28,13 @@
             border: none;
             border-radius: 10px;
             font-weight: bold;
-            cursor: pointer;
             transition: transform 0.3s;
         }
 
         /*
         https://www.w3schools.com/howto/howto_css_zoom_hover.asp
         */
+
         .restart-button:hover {
             transform: scale(1.03);
         }
@@ -42,7 +42,6 @@
         .personal-best {
             width: 100%;
             height: 65px;
-            background-color: transparent;
             border: 2px solid #ffcaca;
             border-radius: 10px;
             font-weight: bold;
@@ -56,10 +55,8 @@
         }
 
         dialog {
-            position: fixed;
             top: 15vh;
             bottom: auto;
-            margin: 0 auto;
             padding: 30px;
             border: 1px solid gray;
             border-radius: 10px;
@@ -86,54 +83,30 @@
 
         <h1 class="text-center mb-4">Schulte Table Test</h1>
 
+        <!--
+        https://getbootstrap.com/docs/6.0/layout/grid/
+        https://getbootstrap.com/docs/6.0/utilities/display/
+        -->
+
         <div class="row align-items-center">
 
-            <div class="col-12 md:col-6 mb-4" id="game">
+            <div class="md:col-6 mb-4">
 
-                <div class="row g-2">
+                <div class="row g-2" id="game"></div>
 
-                    <div class="col-4">
-                        <button class="game-button" onclick="check(this)"></button>
-                    </div>
-                    <div class="col-4">
-                        <button class="game-button" onclick="check(this)"></button>
-                    </div>
-                    <div class="col-4">
-                        <button class="game-button" onclick="check(this)"></button>
-                    </div>
+                <p id="status" class="text-center mt-3">Správně: 0/9</p>
 
-                    <div class="col-4">
-                        <button class="game-button" onclick="check(this)"></button>
-                    </div>
-                    <div class="col-4">
-                        <button class="game-button" onclick="check(this)"></button>
-                    </div>
-                    <div class="col-4">
-                        <button class="game-button" onclick="check(this)"></button>
-                    </div>
-
-                    <div class="col-4">
-                        <button class="game-button" onclick="check(this)"></button>
-                    </div>
-                    <div class="col-4">
-                        <button class="game-button" onclick="check(this)"></button>
-                    </div>
-                    <div class="col-4">
-                        <button class="game-button" onclick="check(this)"></button>
-                    </div>
-
-                </div>
             </div>
 
-            <div class="col-12 md:col-6 text-center d-contents md:d-block">
+            <div class="md:col-6 text-center d-contents md:d-block">
 
-                <div id="stopwatch" class="stopwatch order-first w-100 text-center mb-3 md:mb-0">
+                <div id="stopwatch" class="stopwatch order-first w-100 mb-3 md:mb-0">
                     00:00.000
                 </div>
 
-                <div class="w-100 text-center">
+                <div class="w-100">
 
-                    <button id="restart" class="restart-button mt-3" onclick="restartGame()">Nová hra</button>
+                    <button id="restart" class="restart-button mt-3">Nová hra</button>
 
                     <h2 class="mt-4">Personal Best</h2>
 
@@ -145,18 +118,49 @@
             </div>
         </div>
 
+        <!--
+        https://stackoverflow.com/questions/41411155/does-bootstrap-4-have-a-built-in-horizontal-divider
+        https://getbootstrap.com/docs/6.0/utilities/margin/
+        -->
+        <hr class="my-5">
+
+        <section>
+            <h2>O hře</h2>
+            <p>Schulte Table Test je hra na pozornost a rychlost. Cílem je co nejrychleji najít postupně všech devět
+                čísel.</p>
+        </section>
+
+        <hr class="my-5">
+
+        <section>
+            <h2>Pravidla</h2>
+            <p>Čísla musíš zmáčknout ve správném pořadí od 1 do 9. Pokud se spleteš, hra končí.</p>
+        </section>
+
+        <hr class="my-5">
+
+        <section>
+            <h2>Jak hrát</h2>
+            <p>Klikni na Nová hra a postupně hledej čísla. Cílem je dokončit hru za co nejkratší čas a překonat svůj
+                osobní rekord.</p>
+        </section>
+
     </div>
 
-    <footer class="fixed-bottom text-center fg-3 bg-body p-3">
+    <!-- https://getbootstrap.com/docs/6.0/helpers/position/ -->
+
+    <footer class="fixed-bottom text-center fg-3 fst-italic bg-body p-3">
         Autor: Ondřej Roszkowski
     </footer>
 
+
+    <!-- https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal -->
 
     <dialog id="popup">
 
         <h2>Udělal jsi chybu!</h2>
 
-        <button class="restart-button mt-3" onclick="closePopup()">
+        <button id="error-restart" class="restart-button mt-3">
             Restartovat hru
         </button>
 
@@ -169,7 +173,7 @@
 
         <div id="final-time" class="stopwatch">00:00.000</div>
 
-        <button class="restart-button mt-3" onclick="closePopup()">
+        <button id="close-completed" class="restart-button mt-3">
             Zavřít
         </button>
 
@@ -195,7 +199,6 @@
 
         function random() {
 
-            let buttons = document.getElementsByClassName("game-button");
             let arr = [];
 
             for (let j = 0; j < 9; j++) {
@@ -207,23 +210,55 @@
                 }
 
                 arr.push(number);
-
-                buttons[j].innerHTML = number;
-                buttons[j].classList.remove("green", "red");
             }
+
+            /*
+            https://www.w3schools.com/jsref/met_document_createelement.asp
+            https://www.w3schools.com/jsref/met_node_appendchild.asp
+            https://www.w3schools.com/jsref/met_element_addeventlistener.asp
+            */
+
+            let game = document.getElementById("game");
+            game.textContent = "";
+
+            for (let j = 0; j < 9; j++) {
+
+                let column = document.createElement("div");
+                column.classList.add("col-4");
+
+                let button = document.createElement("button");
+                button.classList.add("game-button");
+                button.textContent = arr[j];
+
+                button.addEventListener("click", function () {
+                    check(button);
+                });
+
+                column.appendChild(button);
+                game.appendChild(column);
+            }
+
+            document.getElementById("status").textContent = "Správně: 0/9";
         }
 
+
+        /*
+        https://www.w3schools.com/jsref/prop_node_textcontent.asp
+        */
 
         function check(button) {
 
             if (gameRunning == true) {
 
-                let UserInput = Number(button.innerHTML);
+                let UserInput = Number(button.textContent);
 
                 if (UserInput == i) {
 
                     lightsGreen(button);
                     i++;
+
+                    document.getElementById("status").textContent =
+                        "Správně: " + (i - 1) + "/9";
 
                     if (i == 10) {
                         completed = true;
@@ -240,6 +275,10 @@
             }
         }
 
+
+        /*
+        https://developer.mozilla.org/en-US/docs/Web/API/Element/classList
+        */
 
         function lightsGreen(button) {
             button.classList.add("green");
@@ -260,7 +299,7 @@
 
             time = Date.now() - startTime;
 
-            document.getElementById("stopwatch").innerHTML = formatTime(time);
+            document.getElementById("stopwatch").textContent = formatTime(time);
         }
 
         function formatTime(time) {
@@ -282,7 +321,7 @@
 
             gameRunning = false;
 
-            document.getElementById("restart").innerHTML = "Nová hra";
+            document.getElementById("restart").textContent = "Nová hra";
 
             if (completed == true) {
 
@@ -290,19 +329,21 @@
 
                     personalBest = time;
 
-                    document.getElementById("personal-best").innerHTML =
+                    localStorage.setItem("schultePersonalBest", personalBest);
+
+                    document.getElementById("personal-best").textContent =
                         formatTime(personalBest);
 
-                    document.getElementById("completed-title").innerHTML =
+                    document.getElementById("completed-title").textContent =
                         "Stanovil jsi rekord! 👑";
 
                 } else {
 
-                    document.getElementById("completed-title").innerHTML =
+                    document.getElementById("completed-title").textContent =
                         "Dokončeno!";
                 }
 
-                document.getElementById("final-time").innerHTML =
+                document.getElementById("final-time").textContent =
                     formatTime(time);
 
                 document.getElementById("completed-popup").showModal();
@@ -321,9 +362,9 @@
 
             random();
 
-            document.getElementById("stopwatch").innerHTML = formatTime(time);
+            document.getElementById("stopwatch").textContent = formatTime(time);
 
-            document.getElementById("restart").innerHTML = "Nová hra";
+            document.getElementById("restart").textContent = "Nová hra";
         }
 
 
@@ -341,7 +382,7 @@
 
                 random();
 
-                document.getElementById("restart").innerHTML = "Restartovat";
+                document.getElementById("restart").textContent = "Restartovat";
 
                 startTime = Date.now();
 
@@ -361,11 +402,29 @@
             } else {
 
                 document.getElementById("popup").close();
-
                 resetGame();
             }
         }
 
+
+        /*
+        https://www.w3schools.com/jsref/prop_win_localstorage.asp
+        */
+
+        let savedBest = localStorage.getItem("schultePersonalBest");
+
+        if (savedBest != null) {
+
+            personalBest = Number(savedBest);
+
+            document.getElementById("personal-best").textContent =
+                formatTime(personalBest);
+        }
+
+
+        document.getElementById("restart").addEventListener("click", restartGame);
+        document.getElementById("error-restart").addEventListener("click", closePopup);
+        document.getElementById("close-completed").addEventListener("click", closePopup);
 
         random();
 
